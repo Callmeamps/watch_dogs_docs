@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "watch_dogs_docs",
+  "project_id": "951f5026-3294-40b6-9005-eed78b305cd1"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "watch_dogs_docs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Callmeamps/watch_dogs_docs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Callmeamps/watch_dogs_docs/issues"
+  },
+  "homepage": "https://github.com/Callmeamps/watch_dogs_docs#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.104.1",
+    "next": "^16.2.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  }
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Dogs Wishlist Demo</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121936;
+      --panel2:#182247;
+      --text:#eef3ff;
+      --muted:#a8b2d1;
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --border: rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top left, rgba(125,211,252,.16), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(167,139,250,.18), transparent 32%),
+        linear-gradient(180deg, #070b15 0%, var(--bg) 100%);
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow:hidden;
+    }
+    .wrap{
+      width:min(1100px, 100%);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:20px;
+    }
+    .hero, .board{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    .hero{
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:560px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -40px -60px auto;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(125,211,252,.22), transparent 65%);
+      filter: blur(8px);
+      animation: float 8s ease-in-out infinite;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+    .sub{
+      color:var(--muted);
+      max-width:52ch;
+      font-size:1.02rem;
+      line-height:1.5;
+      margin-bottom:22px;
+    }
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--text);
+      font-size:.92rem;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:auto;
+    }
+    .stat{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:16px;
+    }
+    .stat b{display:block; font-size:1.4rem; margin-bottom:6px}
+    .stat span{color:var(--muted); font-size:.9rem}
+
+    .board{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-height:560px;
+    }
+    .board-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 4px 10px;
+    }
+    .board-head h2{margin:0; font-size:1.2rem}
+    .board-head .link{
+      color:var(--accent);
+      font-size:.92rem;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:72px 1fr auto;
+      gap:14px;
+      align-items:center;
+      animation: rise 8s ease-in-out infinite;
+    }
+    .card:nth-child(2){animation-delay:.6s}
+    .card:nth-child(3){animation-delay:1.2s}
+    .thumb{
+      width:72px; height:72px;
+      border-radius:18px;
+      background:
+        linear-gradient(135deg, rgba(125,211,252,.8), rgba(167,139,250,.8));
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.16);
+      transform: rotate(12deg);
+    }
+    .meta h3{margin:0 0 4px; font-size:1rem}
+    .meta p{margin:0; color:var(--muted); font-size:.9rem}
+    .price{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:8px;
+    }
+    .current{
+      font-size:1.2rem;
+      font-weight:700;
+    }
+    .target{
+      color:var(--muted);
+      font-size:.86rem;
+    }
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.78rem;
+      border:1px solid var(--border);
+      width:max-content;
+    }
+    .hot{background:rgba(52,211,153,.15); color:#b7f7dc;}
+    .wait{background:rgba(251,191,36,.15); color:#ffe7a3;}
+    .reserved{background:rgba(125,211,252,.15); color:#c5efff;}
+    .buy{
+      margin-top:4px;
+      padding:10px 14px;
+      border:none;
+      border-radius:14px;
+      color:#07111f;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      font-weight:700;
+      box-shadow: 0 10px 30px rgba(125,211,252,.18);
+    }
+    .footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:auto;
+      padding-top:8px;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+    .line{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      margin:6px 0 2px;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+    @keyframes rise {
+      0%,100% { transform: translateY(0px); opacity:1; }
+      50% { transform: translateY(-6px); opacity:.98; }
+    }
+    @media (max-width: 860px){
+      .wrap{grid-template-columns:1fr}
+      .hero,.board{min-height:auto}
+      .stats{grid-template-columns:1fr}
+      .card{grid-template-columns:64px 1fr}
+      .price{grid-column:2; align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Watch Dogs</h1>
+        <div class="sub">
+          A shared wishlist that watches prices, catches drops, and makes gifting less messy.
+          Save items, share the list, reserve gifts, and let the system do the nagging.
+        </div>
+        <div class="pillrow">
+          <div class="pill">Price alerts</div>
+          <div class="pill">Shared lists</div>
+          <div class="pill">Reserve item</div>
+          <div class="pill">Bought status</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="line"></div>
+        <div class="stats">
+          <div class="stat">
+            <b>12</b>
+            <span>tracked items</span>
+          </div>
+          <div class="stat">
+            <b>3</b>
+            <span>shared lists</span>
+          </div>
+          <div class="stat">
+            <b>2</b>
+            <span>price drops today</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="board-head">
+        <h2>My wishlist</h2>
+        <div class="link">share link active</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>Noise-cancelling headphones</h3>
+          <p>Last changed 2h ago • Electronics</p>
+        </div>
+        <div class="price">
+          <div class="current">R1,799</div>
+          <div class="target">Target: R1,699</div>
+          <div class="badge wait">watching</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>LEGO display set</h3>
+          <p>Shared with family • Gift mode</p>
+        </div>
+        <div class="price">
+          <div class="current">R599</div>
+          <div class="target">Target: R500</div>
+          <div class="badge reserved">reserved</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>Gaming chair</h3>
+          <p>Price dropped 18% • New deal found</p>
+        </div>
+        <div class="price">
+          <div class="current">R2,499</div>
+          <div class="target">Target: R2,700</div>
+          <div class="badge hot">buy now</div>
+          <button class="buy">Mark bought</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Subtle motion. Clean sharing. No clutter.</span>
+        <span>Watch Dogs demo</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
